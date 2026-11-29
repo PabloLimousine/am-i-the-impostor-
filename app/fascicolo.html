@@ -1,0 +1,1125 @@
+<title>Fascicolo delle prove</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Young+Serif&display=swap">
+<style>
+/* Layout: una colonna calma (max 680px), una domanda per schermata negli esercizi.
+   Desktop: navigazione in alto con "Scrivi" a destra. Telefono: barra in basso con "Scrivi" al centro.
+   Colore: nebbia verde-grigia come fondo, inchiostro verde scuro, un solo accento salvia profondo; mattone solo per "l'accusa". */
+:root{
+  --bg:#F1F4F2; --surface:#FFFFFF; --surface-2:#E8EDEA; --ink:#1B2A27; --ink-2:#3A4B47; --muted:#5C6B67;
+  --line:rgba(27,42,39,.11); --line-strong:rgba(27,42,39,.22);
+  --accent:#2C6A5C; --accent-ink:#FFFFFF; --accent-soft:#DCEAE4;
+  --accuse:#9A4636; --accuse-soft:#F4E4DF; --warn-soft:#F5ECD9; --warn-ink:#6B4A0E;
+  --shadow:0 1px 3px rgba(27,42,39,.06);
+  --f-display:"Young Serif",Georgia,"Times New Roman",serif;
+  --f-body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:14px; --r-s:10px;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#18211F; --surface-2:#202B28; --ink:#E3EAE7; --ink-2:#C3CFCB; --muted:#98A9A4;
+  --line:rgba(227,234,231,.10); --line-strong:rgba(227,234,231,.22);
+  --accent:#7CC1AE; --accent-ink:#0C1F1A; --accent-soft:#1F3A33;
+  --accuse:#E2937F; --accuse-soft:#3A2520; --warn-soft:#3A3020; --warn-ink:#EBCB8B;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.05); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#18211F; --surface-2:#202B28; --ink:#E3EAE7; --ink-2:#C3CFCB; --muted:#98A9A4;
+  --line:rgba(227,234,231,.10); --line-strong:rgba(227,234,231,.22);
+  --accent:#7CC1AE; --accent-ink:#0C1F1A; --accent-soft:#1F3A33;
+  --accuse:#E2937F; --accuse-soft:#3A2520; --warn-soft:#3A3020; --warn-ink:#EBCB8B;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.05); color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,6vw,2.6rem);line-height:1.15;letter-spacing:-.01em}
+h2{font-family:var(--f-display);font-weight:400;font-size:1.6rem;line-height:1.2}
+h3{font-family:var(--f-body);font-weight:600;font-size:1.05rem;line-height:1.3}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:2px}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.meta{font-size:.8125rem;color:var(--muted)}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:var(--r-s);z-index:100}
+.skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+
+/* testata */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.top .bar{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+.brand{font-family:var(--f-display);font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:var(--r-s);min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--surface-2)}
+.nav a.write{background:var(--accent);color:var(--accent-ink);margin-left:8px;padding:10px 16px;font-weight:600}
+.nav a.write:hover{filter:brightness(1.06);color:var(--accent-ink)}
+.nav svg{width:22px;height:22px;flex:none}
+.nav .lbl-m{display:none}
+@media (min-width:769px){.nav a:not(.write) svg{display:none}}
+@media (max-width:768px){
+  .nav{position:fixed;left:0;right:0;bottom:0;margin:0;gap:0;justify-content:space-around;background:var(--surface);border-top:1px solid var(--line);
+    padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+  .nav a{flex:1;flex-direction:column;gap:2px;font-size:.75rem;padding:6px 2px;min-width:0;justify-content:center}
+  .nav a[aria-current="page"]{background:transparent;color:var(--accent)}
+  .nav a.write{flex:0 0 auto;width:56px;height:56px;border-radius:50%;padding:0;margin:-18px 6px 0;box-shadow:0 2px 8px rgba(27,42,39,.18)}
+  .nav a.write .lbl{display:none}
+  .nav .lbl-d{display:none}.nav .lbl-m{display:inline}
+  body.navless .nav{display:none}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  body.navless main{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+}
+body.onboarding .top{display:none}
+
+main{padding-block:16px 56px;min-height:60vh}
+.view{display:flex;flex-direction:column;gap:32px;animation:enter .2s var(--ease-out) both}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view,.step-body{animation:fade .12s linear both!important}@keyframes fade{from{opacity:0}to{opacity:1}}*{transition:none!important}}
+.head{display:flex;flex-direction:column;gap:10px}
+.head p{color:var(--ink-2);max-width:62ch}
+section{display:flex;flex-direction:column;gap:12px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+
+/* superfici */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.soft{background:var(--surface-2);border-radius:var(--r);padding:18px 20px}
+.banner{border-radius:var(--r-s);padding:12px 16px;font-size:.9375rem;background:var(--warn-soft);color:var(--warn-ink)}
+.banner.ok{background:var(--accent-soft);color:var(--ink)}
+
+/* bottoni */
+.btn{font:inherit;font-weight:600;font-size:1rem;border-radius:var(--r-s);padding:12px 18px;min-height:48px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background-color .15s,border-color .15s,filter .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--muted);font-weight:500}
+.btn.quiet:hover{color:var(--ink)}
+.btn.danger{background:var(--accuse);border-color:var(--accuse);color:var(--surface)}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:.9375rem}
+.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* oggi */
+.hello{display:flex;flex-direction:column;gap:8px}
+.next{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.next p{color:var(--ink-2)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fig{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fig b{font-family:var(--f-display);font-weight:400;font-size:1.75rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.fig span{font-size:.875rem;color:var(--muted)}
+@media (max-width:480px){.figs{grid-template-columns:1fr 1fr}.fig:last-child{grid-column:1/-1}}
+.intent{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
+.intent svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--accent)}
+
+/* scrivi */
+.situations{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.situations{grid-template-columns:1fr}}
+.sit{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-height:132px;transition:border-color .15s,transform .15s var(--ease-out)}
+.sit:hover{border-color:var(--accent)}
+@media (hover:hover){.sit:hover{transform:translateY(-2px)}}
+.sit h3{font-family:var(--f-display);font-weight:400;font-size:1.3rem}
+.sit p{color:var(--muted);font-size:.9375rem}
+.sit .t{margin-top:auto;font-size:.8125rem;color:var(--muted)}
+
+/* esercizio a passi */
+.flow{display:flex;flex-direction:column;gap:24px}
+.flow-top{display:flex;align-items:center;gap:12px}
+.flow-top .name{font-weight:600;color:var(--ink-2)}
+.flow-top .count{margin-left:auto;font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transform-origin:left;transition:transform .3s var(--ease-out)}
+.step-body{display:flex;flex-direction:column;gap:22px;animation:enter .2s var(--ease-out) both}
+.q{font-family:var(--f-display);font-weight:400;font-size:clamp(1.5rem,4.6vw,1.85rem);line-height:1.2;text-wrap:balance;display:block}
+.help{color:var(--ink-2);max-width:60ch}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field>label,.field>.lbl{font-weight:500}
+.hint{font-size:.875rem;color:var(--muted)}
+.err{font-size:.875rem;color:var(--accuse)}
+input[type=text],input[type=date],textarea,select{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r-s);padding:12px 14px;width:100%;min-height:48px}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+.flow-nav{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 75%,transparent);margin-top:8px}
+.flow-nav .grow{margin-left:auto;display:flex;gap:6px}
+.flow-nav .btn{white-space:nowrap}
+.flow-nav .btn.quiet{padding-inline:10px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line-strong);border-radius:999px;font-size:.9375rem;background:var(--surface);user-select:none;transition:background-color .15s,border-color .15s}
+.chip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:block;padding:14px 16px;border:1px solid var(--line-strong);border-radius:var(--r-s);background:var(--surface);transition:border-color .15s,background-color .15s}
+.opt input:checked+span{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+
+.range{display:flex;flex-direction:column;gap:6px}
+.range .top-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.range output{font-family:var(--f-display);font-size:1.5rem;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.range .ends{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--accent) var(--p),var(--surface-2) var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--surface-2)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);margin-top:-10px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.range.accuse input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accuse) var(--p),var(--surface-2) var(--p))}
+.range.accuse input[type=range]::-webkit-slider-thumb{border-color:var(--accuse)}
+.range.accuse input[type=range]::-moz-range-progress{background:var(--accuse)}
+.range.accuse input[type=range]::-moz-range-thumb{border-color:var(--accuse)}
+
+.pick{display:flex;flex-direction:column;gap:2px;max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:var(--r-s);padding:6px;background:var(--surface)}
+.pick label{display:flex;gap:12px;align-items:flex-start;font-size:.9375rem;padding:10px;border-radius:8px;cursor:pointer}
+.pick label:hover{background:var(--surface-2)}
+.pick input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.qlist{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:8px;color:var(--ink-2)}
+.ai-out{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:14px 16px}
+.done{display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding-top:24px}
+.done .check{width:48px;height:48px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.shift{display:flex;align-items:baseline;gap:10px;font-family:var(--f-display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.shift .from{color:var(--accuse)}.shift .to{color:var(--accent)}
+
+/* archivio */
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.seg button{font:inherit;font-size:.9375rem;font-weight:500;padding:8px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.item{border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:start}
+.item summary::-webkit-details-marker{display:none}
+.item summary:hover{background:var(--surface-2)}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--accent)}
+.dot.processo{background:var(--accuse)}.dot.sfida{background:var(--ink-2)}.dot.gentilezza{background:transparent;border:2px solid var(--accent)}
+.item .ttl{min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item[open] .ttl{-webkit-line-clamp:unset;display:block}
+.item .when{font-size:.8125rem;color:var(--muted);white-space:nowrap;padding-top:2px}
+.item .sub{grid-column:2/4;font-size:.875rem;color:var(--muted)}
+.item .body{padding:0 18px 18px 42px;display:flex;flex-direction:column;gap:12px;animation:fade .15s linear both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.kv{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:6px 16px;font-size:.9375rem;margin:0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:520px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:8px}}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.versus{grid-template-columns:1fr}}
+.side{border-radius:var(--r-s);padding:12px 14px;font-size:.9375rem;overflow-wrap:anywhere}
+.side.a{background:var(--accuse-soft)}.side.d{background:var(--accent-soft)}
+.side .k{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:4px}
+.meter{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}
+.empty{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:28px 22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.empty p{color:var(--muted);max-width:52ch}
+
+/* grafico */
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:var(--f-body);font-size:12px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart .area{fill:var(--accent-soft);opacity:.7}
+.chart .dotc{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.chart .end{fill:var(--accent)}
+.chart .endlbl{fill:var(--ink);font-size:13px;font-weight:600}
+table.hist{width:100%;border-collapse:collapse;font-size:.9375rem;font-variant-numeric:tabular-nums}
+table.hist th,table.hist td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.hist th{font-weight:500;color:var(--muted);font-size:.875rem}
+.tscroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+
+/* metodo */
+.cycle{width:100%;max-width:560px;height:auto;margin:0 auto;display:block}
+.cycle .node{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5}
+.cycle .node.hit{stroke:var(--accent);stroke-width:2.5}
+.cycle text{fill:var(--ink);font-family:var(--f-body);font-size:12.5px}
+.cycle .num{fill:var(--muted);font-size:11px}
+.cycle .tag{fill:var(--accent);font-size:11px;font-weight:600}
+.cycle .arc{stroke:var(--muted);stroke-width:1.5}
+.cycle .arrowhead{fill:var(--muted)}
+.cycle .center{fill:var(--muted);font-size:12px}
+.prose{display:flex;flex-direction:column;gap:12px;max-width:66ch}
+.prose ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:8px}
+.refs{font-size:.875rem;color:var(--muted);display:flex;flex-direction:column;gap:6px;margin:0;padding-left:1.2rem}
+.sel{user-select:all;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* onboarding */
+.onb{min-height:100vh;display:flex;flex-direction:column;padding-block:max(24px,env(safe-area-inset-top,0px)) 24px}
+.onb .flow{flex:1}
+.onb-brand{font-family:var(--f-display);font-size:1.05rem;color:var(--muted)}
+.dots{display:flex;gap:6px}
+.dots i{width:24px;height:4px;border-radius:2px;background:var(--surface-2);transition:background-color .2s}
+.dots i.on{background:var(--accent)}
+.points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.points li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.points svg{width:24px;height:24px;color:var(--accent);margin-top:1px}
+.fine{font-size:.875rem;color:var(--muted);max-width:60ch}
+.points .lead{display:block;font-family:var(--f-display);font-size:1.15rem;line-height:1.3;margin-bottom:2px}
+.fig b.none{font-family:var(--f-body);font-size:1rem;color:var(--muted);padding-top:10px}
+
+.safety{padding-block:28px 8px;font-size:.875rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);margin-top:24px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--r-s);font-size:.9375rem;z-index:50;max-width:calc(100% - 32px);box-shadow:0 4px 16px rgba(0,0,0,.18)}
+@media (min-width:769px){.toast{bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
+.overlay{position:fixed;inset:0;background:rgba(10,16,14,.5);z-index:60;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:fade .15s linear both}
+.overlay .card{max-width:460px;width:100%;display:flex;flex-direction:column;gap:14px}
+.loading{display:flex;flex-direction:column;gap:14px;padding-top:40px}
+.sk{height:18px;border-radius:6px;background:var(--surface-2)}
+</style>
+
+<a class="skip" href="#oggi" id="skip">Vai al contenuto</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#oggi">Fascicolo delle prove</a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#oggi" data-v="oggi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span>Oggi</span></a>
+      <a href="#archivio" data-v="archivio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.5 7h6l2 2h9v10h-17z"/></svg><span>Archivio</span></a>
+      <a href="#scrivi" data-v="scrivi" class="write" aria-label="Scrivi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Scrivi</span></a>
+      <a href="#andamento" data-v="andamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 19h16M5 15l4-4 3 3 6-7"/></svg><span>Andamento</span></a>
+      <a href="#metodo" data-v="metodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg><span class="lbl-d">Come funziona</span><span class="lbl-m">Metodo</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1"></main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="overlay" id="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+  <div class="card"><h2 id="dlg-t"></h2><div id="dlg-b"></div><div class="btns" id="dlg-a"></div></div>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+/* ===== utilità ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nl = v => esc(v).replace(/\n/g, "<br>");
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const fmtDate = iso => { if (!iso) return ""; const [y, m, d] = iso.slice(0, 10).split("-").map(Number); return `${d} ${MESI[m - 1]}${y !== new Date().getFullYear() ? " " + y : ""}`; };
+const num1 = n => (Math.round(n * 10) / 10).toLocaleString("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const avg = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+function isoWeek(iso) {
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d)); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return `${t.getUTCFullYear()}-W${String(Math.ceil(((t - y0) / 864e5 + 1) / 7)).padStart(2, "0")}`;
+}
+const weekNum = k => Number(k.split("-W")[1]);
+const ICON = {
+  check: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.5 7h6l2 2h9v10h-17z"/></svg>',
+  scale: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v16M6 8h12M6 8l-3 6h6zM18 8l-3 6h6zM8 20h8"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
+  people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M14.5 15c2.6-.5 4.8.7 5.5 4"/></svg>'
+};
+
+const CRISIS = /suicid|uccider(mi|si)|ammazzar(mi|si)|farla finita|togliermi la vita|non voglio pi(ù|u) vivere|voglio morire|meglio mort[oa]|autolesion|farmi del male|tagliarmi/i;
+
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3400); }
+
+/* dialogo riutilizzabile, con focus su Annulla e ritorno del focus */
+let dlgReturn = null;
+function dialog({ title, body, actions }) {
+  dlgReturn = document.activeElement;
+  $("#dlg-t").textContent = title; $("#dlg-b").innerHTML = body;
+  const A = $("#dlg-a"); A.innerHTML = "";
+  actions.forEach(a => { const b = document.createElement("button"); b.type = "button"; b.className = "btn " + (a.cls || ""); b.textContent = a.label; b.onclick = () => { closeDialog(); a.run && a.run(); }; A.append(b); });
+  $("#dialog").hidden = false;
+  const focusBtn = A.querySelector("[data-focus]") || A.querySelector(".btn:not(.danger)") || A.querySelector(".btn"); (focusBtn || A).focus();
+}
+function closeDialog() { $("#dialog").hidden = true; if (dlgReturn && dlgReturn.focus) dlgReturn.focus(); }
+document.addEventListener("keydown", e => {
+  if ($("#dialog").hidden) return;
+  if (e.key === "Escape") closeDialog();
+  if (e.key === "Tab") { const f = $$("#dialog button"); if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+});
+function checkCrisis(texts) {
+  if (!CRISIS.test(texts.filter(Boolean).join(" "))) return;
+  dialog({ title: "Prima di tutto, tu", body: `<p>In quello che hai scritto c'è qualcosa che fa pensare che tu stia soffrendo molto. Questa app non basta per un momento così, e non devi affrontarlo senza aiuto.</p>
+    <p style="margin-top:10px">Telefono Amico <span class="sel">02 2327 2327</span>, ogni giorno dalle 9 alle 24, anche su WhatsApp al <span class="sel">324 011 7252</span>. Se sei in pericolo adesso chiama il <span class="sel">112</span>.</p>
+    <p class="meta" style="margin-top:10px">Quello che hai scritto è stato salvato comunque.</p>`, actions: [{ label: "Ho capito", cls: "primary" }] });
+}
+
+/* ===== stato e archiviazione ===== */
+const COLS = ["prove", "processi", "sfide", "gentilezza", "termometro"];
+const S = { prove: [], processi: [], sfide: [], gentilezza: [], termometro: [], profile: null, profileLoaded: false, loaded: new Set(), mode: "loading", name: "", readOnly: false, slow: false };
+let backend = null, sampleFn = null, downloadsApi = null;
+const allLoaded = () => S.profileLoaded && S.loaded.size === COLS.length;
+const sorted = n => S[n].slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+function proveNumbers() { const m = new Map(); S.prove.slice().sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)).forEach((p, i) => m.set(p.id, i + 1)); return m; }
+
+function localBackend() {
+  const KEY = "fascicolo-prove:v1";
+  try { const d = JSON.parse(localStorage.getItem(KEY) || "{}"); COLS.forEach(c => S[c] = Array.isArray(d[c]) ? d[c] : []); S.profile = d.profile || null; } catch (e) {}
+  S.profileLoaded = true; COLS.forEach(c => S.loaded.add(c));
+  const persist = () => { try { const o = { profile: S.profile }; COLS.forEach(c => o[c] = S[c]); localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+  return {
+    async put(col, obj) { const i = S[col].findIndex(x => x.id === obj.id); if (i >= 0) S[col][i] = obj; else S[col].push(obj); persist(); onData(); },
+    async patch(col, id, p) { const o = S[col].find(x => x.id === id); if (o) Object.assign(o, p); persist(); onData(); },
+    async remove(col, id) { S[col] = S[col].filter(x => x.id !== id); persist(); onData(); },
+    async setProfile(p) { S.profile = p; persist(); onData(); }
+  };
+}
+function dbBackend(db, userId) {
+  const base = db.doc(`data/users/${userId}/fascicolo`);
+  const timer = setTimeout(() => { if (!allLoaded()) { S.slow = true; S.profileLoaded = true; COLS.forEach(c => S.loaded.add(c)); onData(); } }, 10000);
+  const settle = () => { if (allLoaded()) { clearTimeout(timer); if (S.mode === "loading") S.mode = "db"; } };
+  base.onSnapshot(snap => {
+    S.profile = snap.exists ? snap.data() : null;
+    if (!snap.metadata.fromCache || snap.exists) S.profileLoaded = true;
+    settle(); onData();
+  }, () => { S.profileLoaded = true; S.mode = "db-error"; onData(); });
+  COLS.forEach(c => base.collection(c).onSnapshot(snap => {
+    S[c] = snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    if (!snap.metadata.fromCache) S.loaded.add(c);
+    settle(); onData();
+  }, () => { S.loaded.add(c); S.mode = "db-error"; onData(); }));
+  const fail = e => {
+    if (e && e.code === "invalid_argument") { S.readOnly = true; onData(); toast("Qui puoi solo leggere: le modifiche non vengono salvate."); }
+    else if (e && e.code === "quota_exceeded") toast("Spazio esaurito: elimina qualche voce vecchia per salvarne di nuove.");
+    else toast("Salvataggio non riuscito. Controlla la connessione e riprova.");
+    throw e;
+  };
+  return {
+    put: (col, obj) => { const { id, ...body } = obj; return base.collection(col).doc(id).set(body).catch(fail); },
+    patch: (col, id, p) => base.collection(col).doc(id).update(p).catch(fail),
+    remove: (col, id) => base.collection(col).doc(id).delete().catch(fail),
+    setProfile: p => base.set(p).catch(fail)
+  };
+}
+async function save(col, obj) {
+  if (!backend) { toast("Un attimo: il fascicolo si sta ancora aprendo."); return false; }
+  try { await backend.put(col, obj); return true; } catch (e) { return false; }
+}
+async function boot() {
+  render();
+  const use = n => (window.claude && typeof window.claude.use === "function") ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+  const [db, user] = await Promise.all([use("db"), use("user")]);
+  let id = null;
+  if (user) {
+    try { id = await user.id(); } catch (e) {}
+    try { const me = await user.me(); if (me && me.name) S.name = me.name.trim().split(/\s+/)[0]; } catch (e) {}
+  }
+  if (db && id) backend = dbBackend(db, id); else { backend = localBackend(); S.mode = "local"; }
+  onData();
+  use("sample").then(f => { sampleFn = f; onData(); });
+  use("downloads").then(d => { downloadsApi = d; onData(); });
+}
+
+/* chi aveva già dati dalla versione precedente salta l'introduzione */
+let legacyChecked = false;
+function onData() {
+  if (allLoaded() && !legacyChecked && backend) {
+    legacyChecked = true;
+    const any = COLS.some(c => S[c].length);
+    if (!S.profile && any) {
+      const first = COLS.flatMap(c => S[c].map(x => x.date)).filter(Boolean).sort()[0] || todayISO();
+      backend.setProfile({ onboardedAt: Date.now(), startDate: first, momento: "" }).catch(() => {});
+    }
+  }
+  render(true);
+}
+
+/* ===== drafts ===== */
+const DKEY = "fascicolo-bozze";
+let drafts = {};
+try { drafts = JSON.parse(localStorage.getItem(DKEY) || "{}") || {}; } catch (e) {}
+let draftT;
+const persistDrafts = () => { clearTimeout(draftT); draftT = setTimeout(() => { try { localStorage.setItem(DKEY, JSON.stringify(drafts)); } catch (e) {} }, 700); };
+const clearDraft = f => { delete drafts[f]; persistDrafts(); };
+
+/* ===== router ===== */
+const VIEWS = {}; let current = null, lastShell = null;
+function routeName() {
+  const h = (location.hash || "").slice(1);
+  if (!allLoaded()) return "caricamento";
+  if (!S.profile || !S.profile.onboardedAt) return "benvenuto";
+  if (h === "benvenuto") return "benvenuto";
+  return VIEWS[h] ? h : "oggi";
+}
+function render(fromData) {
+  const name = routeName();
+  const changed = name !== current;
+  if (changed || !fromData) {
+    current = name;
+    document.body.classList.toggle("onboarding", name === "benvenuto");
+    document.body.classList.toggle("navless", !!(VIEWS[name] && VIEWS[name].flow));
+    const navKey = VIEWS[name] && VIEWS[name].flow ? "scrivi" : name;
+    $$(".nav a").forEach(a => a.dataset.v === navKey ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    $("#main").innerHTML = `<div class="view" id="v-${name}">${VIEWS[name].shell()}</div>`;
+    VIEWS[name].bind && VIEWS[name].bind();
+    if (changed && lastShell !== null) window.scrollTo(0, 0);
+    lastShell = name;
+  }
+  VIEWS[current].update && VIEWS[current].update();
+}
+window.addEventListener("hashchange", () => render(false));
+function go(h) { if (location.hash === "#" + h) render(false); else location.hash = h; }
+
+function statusBanner() {
+  if (S.slow) return `<div class="banner">Il tuo fascicolo non risponde ancora: quello che vedi potrebbe non essere aggiornato. Riprova tra poco.</div>`;
+  if (S.mode === "local") return `<div class="banner">Stai usando il fascicolo fuori da Claude: le voci restano solo in questo browser.</div>`;
+  if (S.mode === "db-error") return `<div class="banner">Non riesco a leggere il tuo fascicolo in questo momento. Riapri la pagina più tardi.</div>`;
+  if (S.readOnly) return `<div class="banner">Puoi leggere questa pagina ma non salvare: chiedi un accesso da collaboratore a chi te l'ha condivisa.</div>`;
+  return "";
+}
+
+VIEWS.caricamento = { shell: () => `<div class="loading" aria-busy="true" aria-label="Apertura del fascicolo"><div class="sk" style="width:40%;height:34px"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:65%"></div><div class="sk" style="height:120px;border-radius:14px"></div></div>` };
+
+/* ===== componenti di campo ===== */
+function setFill(r) { const p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty("--p", p + "%"); }
+document.addEventListener("input", e => {
+  if (e.target.matches("input[type=range]")) { setFill(e.target); const o = e.target.closest(".range")?.querySelector("output"); if (o) o.textContent = e.target.value + (e.target.dataset.unit || ""); }
+});
+function fieldHTML(f, d, flowId) {
+  const id = `${flowId}-${f.key}`, v = d[f.key];
+  const label = f.q ? `<label class="q" for="${id}">${f.q}</label>` : f.label ? `<label for="${id}">${f.label}</label>` : "";
+  const help = f.help ? `<p class="${f.q ? "help" : "hint"}">${f.help}</p>` : "";
+  const err = `<p class="err" id="${id}-err" hidden></p>`;
+  if (f.type === "textarea") return `<div class="field">${label}${help}<textarea id="${id}" data-k="${f.key}" placeholder="${esc(f.ph || "")}" aria-describedby="${id}-err">${esc(v || "")}</textarea>${err}</div>`;
+  if (f.type === "text" || f.type === "date") return `<div class="field">${label}${help}<input type="${f.type}" id="${id}" data-k="${f.key}" value="${esc(v ?? (f.type === "date" ? todayISO() : ""))}" placeholder="${esc(f.ph || "")}">${err}</div>`;
+  if (f.type === "range") {
+    const val = v ?? f.def;
+    const lab = f.q ? `<label class="q" for="${id}">${f.q}</label>` : `<label for="${id}" style="font-weight:500">${f.label}</label>`;
+    return `<div class="field">${f.q ? lab : ""}${f.q && f.help ? `<p class="help">${f.help}</p>` : ""}<div class="range ${f.tone || ""}"><div class="top-row">${f.q ? "<span></span>" : lab}<output for="${id}">${val}${f.unit || ""}</output></div>
+      <input type="range" id="${id}" data-k="${f.key}" min="${f.min}" max="${f.max}" value="${val}" step="1" data-unit="${f.unit || ""}" style="--p:${(val - f.min) / (f.max - f.min) * 100}%">
+      <div class="ends"><span>${f.ends[0]}</span><span>${f.ends[1]}</span></div></div>${!f.q && f.help ? `<p class="hint">${f.help}</p>` : ""}</div>`;
+  }
+  if (f.type === "chips") {
+    const cur = f.multi ? (v || []) : v;
+    return `<div class="field">${f.q ? `<p class="q" id="${id}">${f.q}</p>` : `<span class="lbl" id="${id}">${f.label}</span>`}${help}<div class="chips" role="group" aria-labelledby="${id}">${f.opts.map(o =>
+      `<label class="chip"><input type="${f.multi ? "checkbox" : "radio"}" name="${id}" data-k="${f.key}" value="${esc(o)}" ${(f.multi ? cur.includes(o) : cur === o) ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div></div>`;
+  }
+  if (f.type === "options") {
+    return `<div class="field">${f.q ? `<p class="q" id="${id}">${f.q}</p>` : `<span class="lbl" id="${id}">${f.label}</span>`}${help}<div class="options" role="radiogroup" aria-labelledby="${id}">${f.opts.map(o =>
+      `<label class="opt"><input type="radio" name="${id}" data-k="${f.key}" value="${esc(o)}" ${v === o ? "checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div></div>`;
+  }
+  if (f.type === "html") return `<div class="field">${f.q ? `<p class="q">${f.q}</p>` : ""}${help}${typeof f.html === "function" ? f.html(d) : f.html}</div>`;
+  return "";
+}
+function readInto(container, d) {
+  $$("[data-k]", container).forEach(el => {
+    const k = el.dataset.k;
+    if (el.type === "checkbox") { if (!Array.isArray(d[k])) d[k] = []; const set = new Set(d[k]); el.checked ? set.add(el.value) : set.delete(el.value); d[k] = Array.from(set); }
+    else if (el.type === "radio") { if (el.checked) d[k] = el.value; }
+    else if (el.type === "range") d[k] = Number(el.value);
+    else d[k] = el.value;
+  });
+}
+
+/* ===== motore degli esercizi a passi ===== */
+const FS = {}; // stato per flusso: {step, done, result}
+function makeFlow(id, def) {
+  VIEWS[id] = {
+    flow: true,
+    shell() {
+      if (def.guard && !def.guard()) return `<div class="empty"><h3>Niente da completare qui</h3><p>${def.guardMsg || ""}</p><a class="btn primary" href="#oggi">Torna a oggi</a></div>`;
+      const st = FS[id] || (FS[id] = { step: 0, done: false });
+      if (!drafts[id]) drafts[id] = def.init ? def.init() : {};
+      const d = drafts[id];
+      const steps = def.steps.filter(s => !s.when || s.when(d));
+      if (st.done) return `<div class="flow">${def.doneHTML(st.result)}</div>`;
+      st.step = Math.min(st.step, steps.length - 1);
+      const s = steps[st.step];
+      const restored = st.step === 0 && d.__restored ? `<div class="banner ok" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>Ho ripreso la bozza che avevi lasciato.</span><button class="btn sm quiet" type="button" data-discard>Ricomincia da capo</button></div>` : "";
+      const last = st.step === steps.length - 1;
+      return `<div class="flow">
+        ${def.onb ? `<div class="flow-top"><span class="onb-brand">Fascicolo delle prove</span><span class="count dots" aria-label="Passo ${st.step + 1} di ${steps.length}">${steps.map((_, i) => `<i class="${i <= st.step ? "on" : ""}"></i>`).join("")}</span></div>`
+          : `<div class="flow-top"><a class="btn sm quiet" href="#${def.back || "scrivi"}" aria-label="Esci dall'esercizio">Esci</a><span class="name">${def.title}</span><span class="count">${st.step + 1} di ${steps.length}</span></div>
+          <div class="progress" aria-hidden="true"><i style="transform:scaleX(${(st.step + 1) / steps.length})"></i></div>`}
+        ${restored}
+        <div class="step-body" id="step">${s.intro ? s.intro(d) : ""}${(s.fields || []).map(f => fieldHTML(f, d, id)).join("")}</div>
+        <div class="flow-nav">
+          ${st.step > 0 ? `<button class="btn quiet" type="button" data-back>Indietro</button>` : ""}
+          <div class="grow">${s.skip && !last ? `<button class="btn quiet" type="button" data-skip>${s.skip}</button>` : ""}
+          <button class="btn primary" type="button" data-next>${last ? def.saveLabel : (s.next || "Avanti")}</button></div>
+        </div></div>`;
+    },
+    bind() {
+      const st = FS[id]; const d = drafts[id]; if (!st || !d) return;
+      const box = $("#v-" + id);
+      box.addEventListener("input", e => { if (e.target.closest("#step")) { readInto($("#step"), d); delete d.__restored; d.__touched = true; persistDrafts(); const er = e.target.closest(".field")?.querySelector(".err"); if (er) er.hidden = true; } });
+      box.addEventListener("change", e => { if (e.target.closest("#step")) { readInto($("#step"), d); d.__touched = true; persistDrafts(); } });
+      box.addEventListener("click", async e => {
+        const t = e.target;
+        if (t.closest("[data-discard]")) { drafts[id] = def.init ? def.init() : {}; st.step = 0; persistDrafts(); render(false); return; }
+        if (t.closest("[data-back]")) { readInto($("#step"), d); st.step--; render(false); return; }
+        if (t.closest("[data-skip]")) { st.step++; render(false); return; }
+        if (t.closest("[data-next]")) {
+          const stepEl = $("#step"); if (!stepEl) return;
+          readInto(stepEl, d);
+          const steps = def.steps.filter(s => !s.when || s.when(d));
+          const s = steps[st.step];
+          for (const f of (s.fields || [])) if (f.required && !String(d[f.key] || "").trim()) {
+            const er = $(`#${id}-${f.key}-err`); if (er) { er.textContent = f.required; er.hidden = false; }
+            $(`#${id}-${f.key}`)?.focus(); return;
+          }
+          if (st.step < steps.length - 1) { st.step++; render(false); $("#step")?.querySelector("textarea,input:not([type=range])")?.focus({ preventScroll: true }); return; }
+          const btn = t.closest("[data-next]"); btn.disabled = true;
+          const res = await def.save(d);
+          btn.disabled = false;
+          if (res === false) return;
+          clearDraft(id); st.done = true; st.result = res; render(false);
+          if (def.after) def.after(res);
+        }
+        if (t.closest("[data-again]")) { FS[id] = { step: 0, done: false }; drafts[id] = def.init ? def.init() : {}; render(false); }
+      });
+      $$("#step input[type=range]").forEach(setFill);
+      if (def.bindStep) def.bindStep(d);
+    },
+    update() { if (def.update) def.update(drafts[id] || {}); }
+  };
+}
+/* ripristino bozze: segna quelle con contenuto */
+Object.keys(drafts).forEach(k => { if (drafts[k] && drafts[k].__touched) drafts[k].__restored = true; });
+function startFlow(id) { if (FS[id] && FS[id].done) FS[id] = { step: 0, done: false }; go(id); }
+document.addEventListener("click", e => { const a = e.target.closest("a[data-start]"); if (a) { e.preventDefault(); startFlow(a.dataset.start); } });
+
+const doneHTML = (title, text, extra = "") => `<div class="done"><div class="check">${ICON.check}</div><h1>${title}</h1>${text ? `<p class="help">${text}</p>` : ""}${extra}
+  <div class="btns" style="margin-top:8px"><a class="btn primary" href="#oggi">Torna a oggi</a><button class="btn" type="button" data-again>Scrivine un'altra</button></div></div>`;
+
+/* ===== ONBOARDING ===== */
+const MOMENTI = [
+  "Quando chiudo il computer a fine giornata, scrivo una prova.",
+  "Quando qualcuno mi fa un complimento, lo archivio parola per parola.",
+  "Quando sento la voce che mi sminuisce, apro un processo al pensiero.",
+  "Lo decido io"
+];
+makeFlow("benvenuto", {
+  onb: true, title: "Benvenuto", saveLabel: "Apri il fascicolo",
+  init: () => ({ merito: 50 }),
+  steps: [
+    { next: "Iniziamo", intro: () => `
+      <h1>Non sei l'unica persona a sentirsi così</h1>
+      <p class="help">Ti capita di pensare che i tuoi risultati siano merito della fortuna, e che prima o poi qualcuno se ne accorgerà? Succede a moltissime persone competenti, spesso proprio a chi ottiene di più. Non è una diagnosi e questo non è un test.</p>
+      <ul class="points">
+        <li>${ICON.folder}<span>Qui raccogli prove concrete di quello che fai davvero, e impari a rispondere alla voce che ti sminuisce.</span></li>
+        <li>${ICON.clock}<span>Bastano pochi minuti al giorno. I primi cambiamenti si vedono di solito in 4-6 settimane di uso regolare.</span></li>
+        <li>${ICON.lock}<span>Quello che scrivi lo vedi solo tu.</span></li>
+      </ul>
+      <p class="fine">È uno strumento di auto-aiuto: non sostituisce uno psicologo e non è un servizio di emergenza. Se stai molto male chiama il 112 o Telefono Amico <span class="sel">02 2327 2327</span>.</p>` },
+    { skip: "Lo faccio dopo",
+      intro: () => `<p class="meta">La tua prima prova</p>`,
+      fields: [
+        { type: "textarea", key: "fatto", q: "Cosa hai portato a termine di recente, anche di piccolo?", help: "Una cosa vera, con un dettaglio concreto. Non deve essere eccezionale.", ph: "Es. ho risolto il problema che bloccava il team da due giorni", required: "Scrivi una riga, oppure scegli “Lo faccio dopo”." },
+        { type: "range", key: "merito", label: "Quanto di questo è merito tuo?", min: 0, max: 100, def: 50, unit: "%", ends: ["niente", "tutto"], help: "Pensa a cosa hai deciso, fatto o preparato tu. Non serve arrivare a 100." }
+      ] },
+    { skip: "Salta",
+      fields: [{ type: "options", key: "momento", q: "Scegli il tuo momento", help: "Un'abitudine legata a un momento preciso tiene molto di più di un buon proposito. Quando aprirai il fascicolo?", opts: MOMENTI }],
+      intro: () => "" },
+    { when: d => d.momento === "Lo decido io",
+      fields: [{ type: "text", key: "momentoLibero", q: "Completa la frase", help: "Un momento che si ripete davvero nella tua settimana.", ph: "Quando… allora…" }] },
+    { intro: () => `
+      <h2>Quattro situazioni, un solo pulsante</h2>
+      <p class="help">Quando vuoi scrivere, premi Scrivi e scegli come ti senti. Ti guido io, una domanda alla volta.</p>
+      <ul class="points">
+        <li>${ICON.check}<span><span class="lead">È andata bene</span>Archivi una prova e dai un numero onesto al tuo merito.</span></li>
+        <li>${ICON.scale}<span><span class="lead">Mi sento un impostore</span>Metti il pensiero sotto processo e lo confronti con i fatti.</span></li>
+        <li>${ICON.clock}<span><span class="lead">Ho una prova in arrivo</span>Decidi quando sei pronto abbastanza, poi confronti la paura con com'è andata.</span></li>
+        <li>${ICON.people}<span><span class="lead">È andata male</span>Tre domande per trattarti come tratteresti un amico.</span></li>
+      </ul>
+      <p class="fine">Una volta a settimana ti chiederò quattro domande veloci, per vedere la direzione nel tempo.</p>` }
+  ],
+  async save(d) {
+    const momento = (d.momento === "Lo decido io" ? (d.momentoLibero || "").trim() : (d.momento || "")) || S.profile?.momento || "";
+    const prof = { onboardedAt: Date.now(), startDate: S.profile?.startDate || todayISO(), momento };
+    const ok = await backend.setProfile(prof).then(() => true, () => false);
+    if (!ok) return false;
+    S.profile = prof;
+    if ((d.fatto || "").trim()) { await save("prove", { id: uid(), createdAt: Date.now(), date: todayISO(), tipo: "Risultato raggiunto", fatto: d.fatto.trim(), merito: d.merito ?? 50 }); checkCrisis([d.fatto]); }
+    return { prova: !!(d.fatto || "").trim() };
+  },
+  doneHTML: () => "",
+  after: r => { FS.benvenuto = null; location.hash = "oggi"; render(false); toast(r.prova ? "Prima prova salvata. È nel tuo fascicolo." : "Il tuo fascicolo è pronto."); }
+});
+
+/* ===== OGGI ===== */
+let randomIdx = Math.floor(Math.random() * 997);
+VIEWS.oggi = {
+  shell: () => `<div id="o-status"></div>
+    <div class="hello"><h1 id="o-title">Il tuo fascicolo</h1><p class="muted" id="o-week"></p></div>
+    <div class="card next" id="o-next"></div>
+    <section id="o-random-sec"><div class="sec-head"><h2>Dal tuo fascicolo</h2><button class="btn sm quiet" type="button" id="o-another">Un'altra</button></div><div id="o-random"></div></section>
+    <section id="o-figs-sec"><h2>Finora</h2><div class="figs" id="o-figs"></div></section>
+    <div class="intent soft" id="o-intent"></div>
+    <footer class="safety"><p>Strumento di auto-aiuto, non una terapia. Se stai molto male: Telefono Amico <span class="sel">02 2327 2327</span> (ogni giorno 9-24), emergenze <span class="sel">112</span>.</p></footer>`,
+  bind() { $("#o-another").addEventListener("click", () => { randomIdx++; VIEWS.oggi.update(); }); },
+  update() {
+    $("#o-status").innerHTML = statusBanner();
+    const h = new Date().getHours(), saluto = h < 13 ? "Buongiorno" : h < 18 ? "Buon pomeriggio" : "Buonasera";
+    $("#o-title").textContent = S.name ? `${saluto}, ${S.name}` : saluto;
+    const start = S.profile?.startDate || todayISO(); const wk = Math.floor(daysBetween(start, todayISO()) / 7) + 1;
+    $("#o-week").textContent = wk <= 6 ? `Settimana ${wk} di 6 del percorso` : `Percorso completato, sei alla settimana ${wk}. Continua con il tuo ritmo.`;
+
+    const today = todayISO(), wkKey = isoWeek(today);
+    const toClose = sorted("sfide").filter(s => !s.chiusa && s.quando && s.quando <= today);
+    const termDue = daysBetween(start, today) >= 7 && !S.termometro.some(t => t.id === wkKey);
+    const provaOggi = S.prove.some(p => p.date === today);
+    let next;
+    if (toClose.length) next = { t: `Com'è andata: ${toClose[0].cosa}?`, p: "Confronta quello che temevi con quello che è successo davvero. È il momento in cui la paura perde forza.", a: `<button class="btn primary" type="button" data-esito="${esc(toClose[0].id)}">Racconta com'è andata</button>` };
+    else if (termDue) next = { t: "È ora del termometro settimanale", p: "Quattro domande sugli ultimi sette giorni. Un minuto.", a: `<a class="btn primary" href="#termometro" data-start="termometro">Compila il termometro</a>` };
+    else if (!provaOggi) next = { t: "Cosa è andato bene oggi?", p: "Anche una cosa piccola. Scritta adesso pesa di più che ricordata tra un mese.", a: `<a class="btn primary" href="#prova" data-start="prova">Aggiungi una prova</a>` };
+    else next = { t: "La prova di oggi è nel fascicolo", p: "Se senti la voce che ti sminuisce, mettila sotto processo. Altrimenti, a domani.", a: `<a class="btn" href="#scrivi">Scegli un esercizio</a>` };
+    $("#o-next").innerHTML = `<h2>${esc(next.t)}</h2><p>${next.p}</p>${next.a}`;
+
+    const R = $("#o-random"); $("#o-another").hidden = S.prove.length < 2;
+    $("#o-random-sec").hidden = !S.prove.length;
+    if (S.prove.length) { const nums = proveNumbers(); const p = S.prove[randomIdx % S.prove.length]; R.innerHTML = `<div class="list">${itemHTML({ ...p, _t: "prova" }, nums, true)}</div>`; }
+
+    const procs = S.processi.filter(p => Number.isFinite(p.credPrima) && Number.isFinite(p.credDopo));
+    const last10 = sorted("prove").filter(p => Number.isFinite(p.merito)).slice(0, 10);
+    $("#o-figs-sec").hidden = !S.prove.length && !procs.length;
+    $("#o-figs").innerHTML = [
+      [S.prove.length, S.prove.length === 1 ? "prova nel fascicolo" : "prove nel fascicolo"],
+      [last10.length ? Math.round(avg(last10.map(p => p.merito))) + "%" : "nessun dato", "merito che ti riconosci, in media"],
+      [procs.length ? `${Math.round(avg(procs.map(p => p.credPrima)))} → ${Math.round(avg(procs.map(p => p.credDopo)))}` : "nessun dato", "quanto credi all'accusa, prima e dopo un processo"]
+    ].filter(([v]) => v !== "nessun dato").map(([v, l]) => `<div class="fig"><b>${v}</b><span>${l}</span></div>`).join("");
+
+    const m = S.profile?.momento;
+    $("#o-intent").innerHTML = m ? `${ICON.clock}<div><p class="meta">Il tuo momento</p><p>${esc(m)}</p></div>` : `${ICON.clock}<div><p>Non hai ancora scelto il tuo momento per aprire il fascicolo. Legarlo a un'abitudine aiuta a non dimenticarlo.</p><a href="#metodo">Sceglilo adesso</a></div>`;
+  }
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-esito]"); if (!b) return; esitoId = b.dataset.esito; if (!drafts.esito || drafts.esito.__for !== esitoId) { drafts.esito = null; FS.esito = null; } startFlow("esito"); });
+
+/* ===== SCRIVI ===== */
+VIEWS.scrivi = {
+  shell: () => `<div class="head"><h1>Come ti senti adesso?</h1><p>Scegli la situazione. Ti guido una domanda alla volta, e puoi uscire quando vuoi: la bozza resta qui.</p></div>
+    <div class="situations">
+      <a class="sit" href="#prova" data-start="prova"><h3>È andata bene</h3><p>Un risultato, un complimento, un problema risolto. Archivialo come prova.</p><span class="t">circa 2 minuti</span></a>
+      <a class="sit" href="#processo" data-start="processo"><h3>Mi sento un impostore</h3><p>La voce dice che non vali abbastanza. Mettila sotto processo.</p><span class="t">circa 6 minuti</span></a>
+      <a class="sit" href="#sfida" data-start="sfida"><h3>Ho una prova in arrivo</h3><p>Esame, colloquio, presentazione. Preparati senza esagerare.</p><span class="t">circa 4 minuti</span></a>
+      <a class="sit" href="#gentilezza" data-start="gentilezza"><h3>È andata male</h3><p>Un errore, una critica, un confronto che brucia. Tre domande.</p><span class="t">circa 3 minuti</span></a>
+    </div>
+    <div class="soft"><div class="sec-head"><div><h3>Termometro della settimana</h3><p class="muted small">Quattro domande, una volta a settimana.</p></div><a class="btn sm" href="#termometro" data-start="termometro">Compila</a></div></div>`
+};
+
+/* ===== PROVA ===== */
+const TIPI = ["Risultato raggiunto", "Complimento o feedback", "Problema risolto", "Cosa imparata", "Difficoltà superata"];
+makeFlow("prova", {
+  title: "È andata bene", saveLabel: "Archivia la prova",
+  init: () => ({ merito: 50, tipo: TIPI[0], date: todayISO() }),
+  steps: [
+    { fields: [
+      { type: "textarea", key: "fatto", q: "Cosa è successo, in concreto?", help: "Date, numeri, nomi. Più è preciso, più regge quando il dubbio torna.", ph: "Es. ho chiuso il preventivo in 3 giorni invece di 10", required: "Scrivi almeno una riga per continuare." },
+      { type: "chips", key: "tipo", label: "Che tipo di prova è", opts: TIPI }] },
+    { fields: [
+      { type: "textarea", key: "contributo", q: "Cosa hai fatto tu, esattamente?", help: "Decisioni, azioni, scelte tue. “Ho avuto fortuna” non vale come risposta.", ph: "Es. ho preparato tre alternative e ho chiamato io per chiarire" },
+      { type: "text", key: "capacita", label: "Quale capacità hai usato", ph: "Es. calma sotto pressione" }] , skip: "Salta" },
+    { fields: [
+      { type: "range", key: "merito", q: "Quanto di questo risultato dipende da te?", help: "Anche gli altri e le circostanze contano. Lo scopo è dare un numero onesto alla tua parte.", min: 0, max: 100, def: 50, unit: "%", ends: ["niente", "tutto"] },
+      { type: "text", key: "aiuti", label: "Chi o cosa ti ha aiutato", ph: "Facoltativo" }] },
+    { skip: "Salta", fields: [
+      { type: "text", key: "fonte", q: "C'è una prova oggettiva?", help: "Un numero, un voto, una frase che ti hanno detto. Se è un complimento, scrivilo parola per parola, senza aggiungere “ma era solo gentile”.", ph: "Es. “Senza di te non avremmo chiuso”" },
+      { type: "text", key: "significato", label: "Cosa dice di te questa prova", help: "Una frase. Serve a far contare la buona notizia invece di lasciarla scivolare via.", ph: "Es. so gestire un cliente difficile" },
+      { type: "date", key: "date", label: "Quando è successo" }] }
+  ],
+  async save(d) {
+    const o = { id: uid(), createdAt: Date.now(), date: d.date || todayISO(), tipo: d.tipo || TIPI[0], fatto: (d.fatto || "").trim(), contributo: (d.contributo || "").trim(), capacita: (d.capacita || "").trim(), merito: d.merito ?? 50, aiuti: (d.aiuti || "").trim(), fonte: (d.fonte || "").trim(), significato: (d.significato || "").trim() };
+    if (!(await save("prove", o))) return false;
+    checkCrisis([o.fatto, o.contributo, o.significato]);
+    return { n: S.prove.length };
+  },
+  doneHTML: r => doneHTML("Prova archiviata", `Nel tuo fascicolo ci sono ${r.n} ${r.n === 1 ? "prova" : "prove"}. Rileggile quando la voce si fa forte.`)
+});
+
+/* ===== PROCESSO ===== */
+const EMOZIONI = ["Ansia", "Paura che mi scoprano", "Vergogna", "Inadeguatezza", "Colpa", "Imbarazzo", "Rabbia verso di me", "Tristezza"];
+const DISTORSIONI = ["Sminuire il positivo", "Tutto è fortuna", "Due pesi e due misure", "Tutto o niente", "Mi sento così, quindi è vero", "So cosa pensano di me", "Sarà una catastrofe", "Etichettarmi"];
+const SOCRATICHE = [
+  "Quali fatti, non sensazioni, sostengono davvero l'accusa?",
+  "Se un collega con i tuoi stessi risultati dicesse questo di sé, cosa gli risponderesti?",
+  "Stai usando per te uno standard più duro di quello che usi per gli altri?",
+  "Cosa hai attribuito alla fortuna? Quante volte di fila può capitare per caso?",
+  "Se qualcuno vedesse un tuo limite, cosa succederebbe di concreto?"
+];
+let aiCtl = null;
+makeFlow("processo", {
+  title: "Processo a un pensiero", saveLabel: "Chiudi il processo",
+  init: () => ({ intPrima: 60, credPrima: 70, credDopo: 70, emozioni: [], proveIds: [], distorsioni: [] }),
+  steps: [
+    { fields: [
+      { type: "textarea", key: "accusa", q: "Cosa ti dice l'impostore?", help: "Scrivilo con le sue parole, anche se sono dure.", ph: "Es. prima o poi capiranno che non so davvero di cosa parlo", required: "Scrivi il pensiero per continuare." },
+      { type: "text", key: "situazione", label: "Cosa sta succedendo", ph: "Es. domani presento il progetto al direttore" }] },
+    { fields: [
+      { type: "chips", key: "emozioni", multi: true, q: "Che nome ha quello che senti?", help: "Dare un nome a un'emozione ne abbassa l'intensità. Puoi sceglierne più di una.", opts: EMOZIONI },
+      { type: "range", key: "intPrima", label: "Quanto è forte", min: 0, max: 100, def: 60, ends: ["appena", "fortissima"], tone: "accuse" },
+      { type: "range", key: "credPrima", label: "Quanto credi all'accusa", min: 0, max: 100, def: 70, unit: "%", ends: ["per niente", "totalmente"], tone: "accuse" }] },
+    { fields: [{ type: "textarea", key: "carico", q: "Quali fatti sostengono l'accusa?", help: "Solo fatti verificabili. “Mi sento inadeguato” è una sensazione, non una prova.", ph: "Es. ho sbagliato una cifra nella bozza" }] },
+    { fields: [
+      { type: "textarea", key: "discarico", q: "E quali fatti dicono il contrario?", ph: "Es. il direttore ha chiesto proprio a me di presentare" },
+      { type: "html", key: "pick", html: d => pickHTML(d) }] },
+    { intro: () => `<p class="q">Ora fai qualche domanda all'accusa</p><ol class="qlist">${SOCRATICHE.map(q => `<li>${q}</li>`).join("")}</ol><div id="ai-box"></div>`,
+      fields: [{ type: "chips", key: "distorsioni", multi: true, label: "Riconosci qualche trappola del ragionamento?", opts: DISTORSIONI }] },
+    { fields: [
+      { type: "textarea", key: "verdetto", q: "Qual è un verdetto più equilibrato?", help: "Deve sembrarti vero, non trionfale. Le frasi positive generiche non aiutano: servono i fatti.", ph: "Es. ho fatto un errore in bozza e l'ho corretto. Mi hanno scelto per i risultati degli ultimi mesi." },
+      { type: "range", key: "credDopo", label: "Quanto credi all'accusa adesso", min: 0, max: 100, def: 70, unit: "%", ends: ["per niente", "totalmente"] }] }
+  ],
+  bindStep() {
+    const box = $("#ai-box"); if (!box) return;
+    box.innerHTML = sampleFn ? `<div class="btns"><button class="btn" type="button" id="ai-go">Chiedi a Claude domande sul tuo caso</button><button class="btn sm quiet" type="button" id="ai-stop" hidden>Ferma</button></div><p class="hint" id="ai-note">Claude fa solo domande: non ti rassicura e non scrive il verdetto per te.</p><div class="ai-out" id="ai-out" hidden></div>` : "";
+    box.addEventListener("click", e => { if (e.target.closest("#ai-go")) askClaude(); if (e.target.closest("#ai-stop")) aiCtl && aiCtl.abort(); });
+  },
+  async save(d) {
+    const o = { id: uid(), createdAt: Date.now(), date: todayISO(), accusa: (d.accusa || "").trim(), situazione: (d.situazione || "").trim(), emozioni: d.emozioni || [], intPrima: d.intPrima, credPrima: d.credPrima, carico: (d.carico || "").trim(), discarico: (d.discarico || "").trim(), proveIds: d.proveIds || [], distorsioni: d.distorsioni || [], verdetto: (d.verdetto || "").trim(), credDopo: d.credDopo };
+    if (!(await save("processi", o))) return false;
+    checkCrisis([o.accusa, o.situazione, o.carico, o.verdetto]);
+    return o;
+  },
+  doneHTML: o => { const diff = o.credPrima - o.credDopo; return doneHTML("Processo chiuso", diff > 0 ? `La tua credenza nell'accusa è scesa di ${diff} punti.` : "Questa volta l'accusa ha tenuto. Succede: riprova tra qualche giorno con nuove prove.", `<div class="shift" aria-label="Da ${o.credPrima}% a ${o.credDopo}%"><span class="from">${o.credPrima}%</span><span class="muted">→</span><span class="to">${o.credDopo}%</span></div>`); }
+});
+function pickHTML(d) {
+  const nums = proveNumbers(); const ps = sorted("prove").slice(0, 40); const sel = new Set(d.proveIds || []);
+  if (!ps.length) return `<p class="hint">Quando avrai qualche prova nel fascicolo, potrai citarla qui.</p>`;
+  return `<span class="lbl" style="font-weight:500">Cita le tue prove</span><div class="pick">${ps.map(p => `<label><input type="checkbox" data-k="proveIds" value="${esc(p.id)}" ${sel.has(p.id) ? "checked" : ""}><span><span class="meta">Prova ${nums.get(p.id)}</span><br>${esc(p.fatto.length > 120 ? p.fatto.slice(0, 120) + "…" : p.fatto)}</span></label>`).join("")}</div>`;
+}
+async function askClaude() {
+  const d = drafts.processo || {}; const out = $("#ai-out"), go = $("#ai-go"), stop = $("#ai-stop"), note = $("#ai-note");
+  const refs = new Set(d.proveIds || []);
+  const prove = sorted("prove").filter(p => refs.has(p.id)).concat(sorted("prove").filter(p => !refs.has(p.id))).slice(0, 12).map(p => `- ${p.fatto}${p.contributo ? " (cosa ho fatto: " + p.contributo + ")" : ""}`).join("\n").slice(0, 4000);
+  const prompt = `Sei uno psicoterapeuta cognitivo-comportamentale esperto di sindrome dell'impostore. Una persona sta esaminando un proprio pensiero. Il tuo unico compito è fare domande nello stile del dialogo socratico, per aiutarla a confrontare il pensiero con i fatti.
+Regole: scrivi in italiano dando del tu; esattamente 4 domande numerate, una frase ciascuna, specifiche per il suo caso; usa le sue prove quando sono pertinenti; niente rassicurazioni, complimenti, diagnosi o consigli medici; non scrivere il verdetto al posto suo; nessuna introduzione o conclusione; non usare mai il trattino lungo. Se nel testo ci sono segnali di rischio per la sua sicurezza, prima delle domande scrivi una riga che la invita a chiamare Telefono Amico 02 2327 2327 o il 112.
+
+Situazione: ${d.situazione || "non indicata"}
+Pensiero dell'impostore: ${d.accusa || ""}
+Emozioni: ${(d.emozioni || []).join(", ") || "non indicate"}
+Prove a carico: ${d.carico || "nessuna"}
+Prove a discarico: ${d.discarico || "nessuna"}
+Prove dal suo fascicolo:
+${prove || "nessuna"}`;
+  aiCtl = new AbortController(); go.disabled = true; stop.hidden = false; out.hidden = false; out.textContent = "Sto pensando…";
+  try {
+    const { truncated } = await sampleFn(prompt, { signal: aiCtl.signal, cache: false, onText: ({ text }) => { out.textContent = text; } });
+    if (truncated) note.textContent = "La risposta si è interrotta. Riprova con meno testo.";
+  } catch (e) {
+    out.textContent = e && e.text ? e.text : ""; if (!out.textContent) out.hidden = true;
+    const msg = { not_granted: "Hai scelto di non usare Claude qui: le domande sopra bastano.", sampling_disabled: "Claude non è disponibile per questo account.", rate_limited: "Troppe richieste per ora. Riprova tra qualche minuto.", refused: "Claude non ha risposto a questa richiesta. Prova a riformulare.", session_expired: "Sessione scaduta: accedi di nuovo a Claude." }[e && e.code];
+    if (!(e && e.code === "cancelled")) note.textContent = msg || "Non sono riuscito a contattare Claude. Riprova tra poco.";
+    if (e && ["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"].includes(e.code)) go.hidden = true;
+  } finally { aiCtl = null; go.disabled = false; stop.hidden = true; }
+}
+
+/* ===== SFIDA (prima) ===== */
+const TENDENZE = ["Preparo troppo", "Rimando fino all'ultimo", "Un po' tutte e due", "Nessuna delle due"];
+const VALORI = ["Famiglia", "Amicizia", "Curiosità", "Creatività", "Onestà", "Libertà", "Prendermi cura degli altri", "Salute", "Imparare", "Giustizia", "Umorismo", "Spiritualità", "Natura"];
+makeFlow("sfida", {
+  title: "Ho una prova in arrivo", saveLabel: "Salva la sfida",
+  init: () => ({ quando: todayISO(), probPrima: 60 }),
+  steps: [
+    { fields: [
+      { type: "text", key: "cosa", q: "Cosa ti aspetta?", ph: "Es. colloquio per la promozione", required: "Scrivi di cosa si tratta per continuare." },
+      { type: "date", key: "quando", label: "Quando" },
+      { type: "chips", key: "tendenza", label: "Di solito, davanti a sfide così", opts: TENDENZE }] },
+    { fields: [
+      { type: "textarea", key: "paura", q: "Cosa temi che succeda, esattamente?", help: "Scrivi la scena che temi, il più concreta possibile.", ph: "Es. mi faranno una domanda tecnica e resterò in silenzio" },
+      { type: "range", key: "probPrima", label: "Quanto ti sembra probabile", min: 0, max: 100, def: 60, unit: "%", ends: ["impossibile", "certo"], tone: "accuse" }] },
+    { fields: [
+      { type: "textarea", key: "abbastanza", q: "Quando avrai fatto abbastanza?", help: "Un criterio concreto e un limite di tempo. Prepararsi oltre è proprio quello che tiene vivo il ciclo dell'impostore.", ph: "Es. ripasso i tre progetti principali e faccio una prova ad alta voce. Massimo 3 ore." },
+      { type: "text", key: "esperimento", label: "Cosa farai di diverso dal solito", help: "Facoltativo. Preparare un po' meno è il modo per scoprire che il risultato dipende da te, non dalla fatica in più.", ph: "Es. una sola revisione invece di tre" }] },
+    { skip: "Salta", fields: [
+      { type: "chips", key: "valore", q: "Cosa conta per te, fuori da questa prova?", help: "Scrivere di un valore importante prima di essere valutati riduce la minaccia del giudizio.", opts: VALORI },
+      { type: "textarea", key: "perche", label: "Perché conta per te", ph: "Due o tre righe" }] }
+  ],
+  async save(d) {
+    const o = { id: uid(), createdAt: Date.now(), date: todayISO(), cosa: (d.cosa || "").trim(), quando: d.quando || todayISO(), tendenza: d.tendenza || "", paura: (d.paura || "").trim(), probPrima: d.probPrima ?? 60, abbastanza: (d.abbastanza || "").trim(), esperimento: (d.esperimento || "").trim(), valore: d.valore || "", perche: (d.perche || "").trim(), chiusa: false };
+    if (!(await save("sfide", o))) return false;
+    checkCrisis([o.cosa, o.paura, o.perche]);
+    return o;
+  },
+  doneHTML: o => doneHTML("Sfida salvata", `Dopo ${o.quando <= todayISO() ? "la sfida" : "il " + fmtDate(o.quando)}, la trovi in Oggi: racconterai com'è andata e la confronterai con quello che temevi.`)
+});
+
+/* ===== ESITO (dopo la sfida) ===== */
+let esitoId = null;
+makeFlow("esito", {
+  title: "Com'è andata", saveLabel: "Chiudi la sfida", back: "oggi",
+  guard: () => !!S.sfide.find(s => s.id === esitoId && !s.chiusa) || (FS.esito && FS.esito.done),
+  guardMsg: "Scegli una sfida da chiudere dall'archivio o da Oggi.",
+  init: () => ({ merito: 50, archivia: ["Archivia anche come prova"], __for: esitoId }),
+  steps: [
+    { intro: () => { const s = S.sfide.find(x => x.id === esitoId); return s ? `<div class="soft"><p class="meta">Prima di ${esc(s.cosa)} temevi</p><p>${s.paura ? esc(s.paura) : "non l'avevi scritto"} <span class="muted">(${s.probPrima}% di probabilità)</span></p></div>` : ""; },
+      fields: [
+        { type: "textarea", key: "esito", q: "Cosa è successo davvero?", help: "Fatti, non impressioni.", required: "Scrivi com'è andata per continuare." },
+        { type: "chips", key: "accaduta", label: "Quello che temevi è successo?", opts: ["No", "In parte", "Sì"] }] },
+    { fields: [
+      { type: "textarea", key: "mio", q: "Cosa ha funzionato grazie a te?", ph: "Es. ho risposto con calma anche alla domanda che temevo" },
+      { type: "range", key: "merito", label: "Quanto del risultato dipende da te", min: 0, max: 100, def: 50, unit: "%", ends: ["niente", "tutto"] }] },
+    { fields: [
+      { type: "text", key: "lezione", q: "Cosa ti dice per la prossima volta?", ph: "Es. posso prepararmi la metà e andare bene lo stesso" },
+      { type: "chips", key: "archivia", multi: true, label: "Nel fascicolo", opts: ["Archivia anche come prova"] }] }
+  ],
+  async save(d) {
+    const s = S.sfide.find(x => x.id === esitoId); if (!s) return false;
+    const patch = { chiusa: true, esito: (d.esito || "").trim(), accaduta: d.accaduta || "", merito: d.merito ?? 50, mioContributo: (d.mio || "").trim(), lezione: (d.lezione || "").trim(), chiusaIl: todayISO() };
+    try { await backend.patch("sfide", s.id, patch); } catch (e) { return false; }
+    if ((d.archivia || []).length) await save("prove", { id: uid(), createdAt: Date.now(), date: todayISO(), tipo: "Difficoltà superata", fatto: `${s.cosa}: ${patch.esito}`, contributo: patch.mioContributo, merito: patch.merito, significato: patch.lezione });
+    checkCrisis([patch.esito, patch.mioContributo, patch.lezione]);
+    return { s, patch };
+  },
+  doneHTML: r => doneHTML("Sfida chiusa", r.patch.accaduta === "No" ? `Temevi una cosa al ${r.s.probPrima}% e non è successa. Tienilo a mente per la prossima.` : "Ora hai un dato vero da mettere accanto alla paura, la prossima volta.")
+});
+
+/* ===== GENTILEZZA ===== */
+makeFlow("gentilezza", {
+  title: "È andata male", saveLabel: "Salva",
+  steps: [
+    { fields: [{ type: "textarea", key: "cosa", q: "Cosa è successo?", help: "Racconta i fatti in poche righe.", ph: "Es. in riunione non ho saputo rispondere a una domanda sul budget", required: "Scrivi cosa è successo per continuare." }] },
+    { fields: [{ type: "text", key: "consapevolezza", q: "Cosa provi, in questo momento?", help: "Senza giudicarlo e senza ingigantirlo. Solo dargli un nome: è un momento difficile.", ph: "Es. imbarazzo, un nodo allo stomaco" }] },
+    { fields: [{ type: "text", key: "umanita", q: "Chi altro potrebbe sentirsi così?", help: "Sbagliare e dubitare capita a tutti. Non sei un'eccezione difettosa.", ph: "Es. chiunque al primo anno in un ruolo nuovo" }] },
+    { fields: [
+      { type: "textarea", key: "gentilezza", q: "Cosa diresti a un amico a cui fosse successo lo stesso?", help: "Ora scrivilo a te. Se ti sembra finto o forzato, è normale all'inizio: l'effetto arriva con la ripetizione.", ph: "Es. non potevi sapere tutto. Domani recuperi il dato e lo mandi." },
+      { type: "text", key: "passo", label: "Un piccolo passo per rimediare o imparare", ph: "Facoltativo" }] }
+  ],
+  async save(d) {
+    const o = { id: uid(), createdAt: Date.now(), date: todayISO(), cosa: (d.cosa || "").trim(), consapevolezza: (d.consapevolezza || "").trim(), umanita: (d.umanita || "").trim(), gentilezza: (d.gentilezza || "").trim(), passo: (d.passo || "").trim() };
+    if (!(await save("gentilezza", o))) return false;
+    checkCrisis([o.cosa, o.consapevolezza, o.gentilezza]);
+    return o;
+  },
+  doneHTML: () => doneHTML("Salvato", "Trattarsi con gentilezza dopo un errore non rende pigri: chi lo fa, di solito, si impegna di più per migliorare.")
+});
+
+/* ===== TERMOMETRO ===== */
+const ITEMS = [
+  ["t1", "Ho sentito di non meritare i miei risultati"],
+  ["t2", "Ho temuto che gli altri scoprissero che non sono all'altezza"],
+  ["t3", "Ho attribuito i miei successi alla fortuna o agli altri"],
+  ["t4", "Ho riconosciuto il mio contributo a ciò che è andato bene"]
+];
+const GUARD = [["phq1", "Poco interesse o piacere nel fare le cose"], ["phq2", "Sentirti giù, triste o senza speranza"], ["gad1", "Sentirti in ansia, in agitazione o in tensione"], ["gad2", "Non riuscire a smettere di preoccuparti"]];
+const FREQ = ["Mai", "Alcuni giorni", "Più di metà dei giorni", "Quasi ogni giorno"];
+const guardDue = () => { const g = sorted("termometro").find(t => t.guard); return !g || daysBetween(g.date, todayISO()) >= 28; };
+makeFlow("termometro", {
+  title: "Termometro", saveLabel: "Salva il termometro", back: "andamento",
+  init: () => { const e = S.termometro.find(t => t.id === isoWeek(todayISO())); const d = {}; ITEMS.forEach(([k]) => d[k] = e ? e[k] : 5); d.chi = e?.chi || ""; d.wantGuard = guardDue(); return d; },
+  steps: [
+    { intro: () => `<p class="q">Negli ultimi 7 giorni, quanto è vero per te?</p><p class="help">Non è un test clinico: è un termometro personale. Conta la direzione nelle settimane, non il singolo numero.</p>`,
+      fields: ITEMS.map(([k, l]) => ({ type: "range", key: k, label: l, min: 0, max: 10, def: 5, ends: ["per niente", "del tutto"] })) },
+    { skip: "Salta", fields: [{ type: "text", key: "chi", q: "Con chi potresti parlarne questa settimana?", help: "Dirlo a una persona di fiducia è un ingrediente comune a quasi tutti gli interventi che funzionano.", ph: "Un collega, un amico, un mentore" }] },
+    { when: d => d.wantGuard, skip: "Salta per ora",
+      intro: () => `<p class="q">Ogni 4 settimane, un controllo del benessere</p><p class="help">Nelle ultime 2 settimane, quanto spesso ti hanno dato fastidio questi problemi? Sono domande standard che usano i medici per capire quando serve un aiuto in più. Puoi anche lasciarle vuote.</p>`,
+      fields: GUARD.map(([k, l]) => ({ type: "chips", key: k, label: l, opts: FREQ })) }
+  ],
+  async save(d) {
+    const wk = isoWeek(todayISO()); const e = S.termometro.find(t => t.id === wk);
+    const v = {}; ITEMS.forEach(([k]) => v[k] = Number(d[k]));
+    const indice = Math.round(((v.t1 + v.t2 + v.t3 + (10 - v.t4)) / 4) * 10) / 10;
+    const o = { id: wk, createdAt: e?.createdAt || Date.now(), date: todayISO(), ...v, indice, chi: (d.chi || "").trim() };
+    let g = null;
+    if (GUARD.every(([k]) => FREQ.includes(d[k]))) { g = {}; GUARD.forEach(([k]) => g[k] = FREQ.indexOf(d[k])); o.guard = g; } else if (e?.guard) o.guard = e.guard;
+    if (!(await save("termometro", o))) return false;
+    return { indice, g };
+  },
+  doneHTML: r => {
+    let extra = "";
+    if (r.g) { const phq = r.g.phq1 + r.g.phq2, gad = r.g.gad1 + r.g.gad2;
+      extra = (phq >= 3 || gad >= 3) ? `<div class="banner" style="max-width:60ch">Le tue risposte dicono che ${phq >= 3 && gad >= 3 ? "umore e ansia ti stanno" : phq >= 3 ? "l'umore ti sta" : "l'ansia ti sta"} pesando parecchio. Non è una diagnosi, ma è il segnale per cui i medici consigliano un colloquio. Parlane con il medico di base o con uno psicologo: questa app da sola non basta. Se pensi di farti del male chiama Telefono Amico <span class="sel">02 2327 2327</span> o il <span class="sel">112</span>.</div>`
+        : `<div class="banner ok">Controllo del benessere fatto. Il prossimo tra 4 settimane.</div>`; }
+    return `<div class="done"><div class="check">${ICON.check}</div><h1>Termometro salvato</h1><p class="help">Questa settimana il tuo indice è ${num1(r.indice)} su 10. Più è basso, meno pesa l'impostura.</p>${extra}<div class="btns"><a class="btn primary" href="#andamento">Guarda l'andamento</a><a class="btn" href="#oggi">Torna a oggi</a></div></div>`;
+  }
+});
+
+/* ===== ARCHIVIO ===== */
+const KIND = { prova: "Prova", processo: "Processo", sfida: "Sfida", gentilezza: "Gentilezza" };
+const COL_OF = { prova: "prove", processo: "processi", sfida: "sfide", gentilezza: "gentilezza" };
+let filtro = "tutto";
+function itemHTML(x, nums, noActions) {
+  const t = x._t; let title = "", sub = "", body = "";
+  if (t === "prova") {
+    title = esc(x.fatto); sub = `Prova ${nums.get(x.id) || ""}${Number.isFinite(x.merito) ? `, merito ${x.merito}%` : ""}`;
+    body = `${(x.contributo || x.capacita || x.fonte || x.aiuti || x.significato) ? `<dl class="kv">
+      ${x.contributo ? `<dt>Cosa ho fatto io</dt><dd>${nl(x.contributo)}</dd>` : ""}${x.capacita ? `<dt>Capacità usata</dt><dd>${esc(x.capacita)}</dd>` : ""}
+      ${x.fonte ? `<dt>Prova oggettiva</dt><dd>${nl(x.fonte)}</dd>` : ""}${x.aiuti ? `<dt>Chi mi ha aiutato</dt><dd>${esc(x.aiuti)}</dd>` : ""}
+      ${x.significato ? `<dt>Cosa dice di me</dt><dd>${nl(x.significato)}</dd>` : ""}</dl>` : ""}
+      ${Number.isFinite(x.merito) ? `<div><p class="meta">Merito mio: ${x.merito}%</p><div class="meter"><i style="width:${x.merito}%"></i></div></div>` : ""}`;
+  } else if (t === "processo") {
+    title = esc(x.accusa); sub = Number.isFinite(x.credPrima) ? `Processo, credenza da ${x.credPrima}% a ${x.credDopo}%` : "Processo";
+    const cited = (x.proveIds || []).filter(id => nums.has(id));
+    body = `<div class="versus"><div class="side a"><span class="k">Accusa</span>${nl(x.accusa)}</div><div class="side d"><span class="k">Verdetto</span>${x.verdetto ? nl(x.verdetto) : "<span class='muted'>non scritto</span>"}</div></div>
+      ${x.situazione ? `<p class="small muted">Situazione: ${esc(x.situazione)}</p>` : ""}
+      ${(x.emozioni || []).length ? `<p class="small muted">Emozioni: ${x.emozioni.map(esc).join(", ")}</p>` : ""}
+      ${cited.length ? `<p class="small muted">Prove citate: ${cited.map(id => nums.get(id)).join(", ")}</p>` : ""}
+      ${(x.distorsioni || []).length ? `<p class="small muted">Trappole riconosciute: ${x.distorsioni.map(esc).join(", ")}</p>` : ""}`;
+  } else if (t === "sfida") {
+    title = esc(x.cosa); sub = x.chiusa ? `Sfida chiusa${x.accaduta ? ", quello che temevi: " + esc(x.accaduta.toLowerCase()) : ""}` : (x.quando <= todayISO() ? "Sfida da chiudere" : `Sfida in programma il ${fmtDate(x.quando)}`);
+    body = `<div class="versus"><div class="side a"><span class="k">Temevo, al ${x.probPrima}%</span>${x.paura ? nl(x.paura) : "<span class='muted'>non scritto</span>"}</div><div class="side d"><span class="k">È successo</span>${x.chiusa ? nl(x.esito) : "<span class='muted'>ancora da raccontare</span>"}</div></div>
+      ${x.abbastanza ? `<p class="small muted">Criterio di abbastanza: ${esc(x.abbastanza)}</p>` : ""}${x.esperimento ? `<p class="small muted">Esperimento: ${esc(x.esperimento)}</p>` : ""}
+      ${x.lezione ? `<p class="small">Per la prossima volta: ${esc(x.lezione)}</p>` : ""}
+      ${!x.chiusa && !noActions ? `<div><button class="btn sm primary" type="button" data-esito="${esc(x.id)}">Racconta com'è andata</button></div>` : ""}`;
+  } else {
+    title = esc(x.cosa); sub = "Gentilezza";
+    body = `<dl class="kv">${x.consapevolezza ? `<dt>Cosa provavo</dt><dd>${esc(x.consapevolezza)}</dd>` : ""}${x.umanita ? `<dt>Non solo io</dt><dd>${esc(x.umanita)}</dd>` : ""}${x.gentilezza ? `<dt>Le parole gentili</dt><dd>${nl(x.gentilezza)}</dd>` : ""}${x.passo ? `<dt>Passo concreto</dt><dd>${esc(x.passo)}</dd>` : ""}</dl>`;
+  }
+  return `<details class="item"${noActions ? " open" : ""}><summary><span class="dot ${t}" aria-hidden="true"></span><span class="ttl">${title}</span><span class="when">${fmtDate(x.date)}</span><span class="sub">${sub}</span></summary>
+    <div class="body">${body}${noActions ? "" : `<div><button class="btn sm quiet" type="button" data-del="${t}" data-id="${esc(x.id)}">Elimina</button></div>`}</div></details>`;
+}
+VIEWS.archivio = {
+  shell: () => `<div class="head"><h1>Archivio</h1><p>Tutto quello che hai scritto, dal più recente. Tocca una voce per aprirla.</p></div><div id="a-status"></div>
+    <div class="seg" role="group" aria-label="Filtra">${[["tutto", "Tutto"], ["prova", "Prove"], ["processo", "Processi"], ["sfida", "Sfide"], ["gentilezza", "Gentilezza"]].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${filtro === k}">${l}</button>`).join("")}</div>
+    <div id="a-list"></div>`,
+  bind() {
+    $(".seg").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; filtro = b.dataset.f; $$(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === filtro)); VIEWS.archivio.update(); });
+  },
+  update() {
+    $("#a-status").innerHTML = statusBanner();
+    const open = new Set($$("#a-list details[open]").map(d => d.dataset.key));
+    const nums = proveNumbers();
+    const all = [...S.prove.map(x => ({ ...x, _t: "prova" })), ...S.processi.map(x => ({ ...x, _t: "processo" })), ...S.sfide.map(x => ({ ...x, _t: "sfida" })), ...S.gentilezza.map(x => ({ ...x, _t: "gentilezza" }))]
+      .filter(x => filtro === "tutto" || x._t === filtro)
+      .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || 0) - (a.createdAt || 0));
+    const L = $("#a-list");
+    if (!all.length) {
+      L.innerHTML = filtro === "tutto"
+        ? `<div class="empty"><h3>L'archivio è vuoto</h3><p>Qui troverai prove, processi, sfide ed esercizi di gentilezza. La prima voce richiede due minuti.</p><a class="btn primary" href="#prova" data-start="prova">Aggiungi la prima prova</a></div>`
+        : `<div class="empty"><h3>Niente qui, per ora</h3><p>Non hai ancora voci di questo tipo.</p><button class="btn" type="button" data-f-reset>Mostra tutto</button></div>`;
+      return;
+    }
+    L.innerHTML = `<div class="list">${all.map(x => itemHTML(x, nums).replace("<details class=\"item\"", `<details class="item" data-key="${x._t}-${esc(x.id)}"${open.has(x._t + "-" + x.id) ? " open" : ""}`)).join("")}</div>`;
+  }
+};
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-f-reset]")) { filtro = "tutto"; render(false); return; }
+  const b = e.target.closest("[data-del]"); if (!b) return;
+  const t = b.dataset.del, id = b.dataset.id, col = COL_OF[t];
+  const x = S[col].find(i => i.id === id); if (!x) return;
+  const name = (x.fatto || x.accusa || x.cosa || "").slice(0, 60);
+  dialog({ title: `Eliminare questa voce?`, body: `<p>${KIND[t]}: “${esc(name)}${name.length >= 60 ? "…" : ""}”. Una volta eliminata non si può recuperare.</p>`,
+    actions: [{ label: "Annulla", cls: "" }, { label: "Elimina", cls: "danger", run: async () => { try { await backend.remove(col, id); toast("Voce eliminata."); } catch (e) {} } }] });
+});
+
+/* ===== ANDAMENTO ===== */
+function chartSVG(pts) {
+  const W = 640, H = 220, pl = 30, pr = 44, pt = 14, pb = 32, n = pts.length, iw = W - pl - pr, ih = H - pt - pb;
+  const x = i => pl + (n === 1 ? iw / 2 : i * iw / (n - 1)), y = v => pt + (10 - v) * ih / 10;
+  const grid = [0, 5, 10].map(g => `<line class="grid" x1="${pl}" x2="${W - pr}" y1="${y(g)}" y2="${y(g)}"/><text x="${pl - 8}" y="${y(g) + 4}" text-anchor="end">${g}</text>`).join("");
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.indice).toFixed(1)}`).join(" ");
+  const step = Math.ceil(n / 7);
+  const labels = pts.map((p, i) => (i % step === 0 || i === n - 1) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">sett. ${weekNum(p.id)}</text>` : "").join("");
+  const last = pts[n - 1];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Indice di impostura nelle ultime ${n} settimane, ultimo valore ${num1(last.indice)} su 10">
+    ${grid}<path class="area" d="${d} L${x(n - 1).toFixed(1)},${y(0)} L${x(0).toFixed(1)},${y(0)} Z"/><path class="line" d="${d}"/>
+    ${pts.slice(0, -1).map((p, i) => `<circle class="dotc" cx="${x(i)}" cy="${y(p.indice)}" r="3.5"/>`).join("")}
+    <circle class="end" cx="${x(n - 1)}" cy="${y(last.indice)}" r="5.5"/><text class="endlbl" x="${x(n - 1) + 9}" y="${y(last.indice) + 4}">${num1(last.indice)}</text>${labels}</svg>`;
+}
+VIEWS.andamento = {
+  shell: () => `<div class="head"><h1>Andamento</h1><p>L'indice di impostura va da 0 a 10: più è basso, meno pesa. Conta la direzione su più settimane, non il singolo valore.</p></div><div id="n-status"></div>
+    <div class="card" id="n-chart"></div><p class="muted" id="n-insight"></p>
+    <div class="soft"><div class="sec-head"><div><h3 id="n-tt">Termometro della settimana</h3><p class="muted small" id="n-ts"></p></div><a class="btn sm" href="#termometro" data-start="termometro" id="n-tb">Compila</a></div></div>
+    <section id="n-hist-sec"><h2>Storico</h2><div class="tscroll" id="n-hist"></div><p class="hint">D1-D4 sono le quattro domande nell'ordine. La quarta conta al contrario: più riconosci il tuo contributo, più l'indice scende.</p></section>`,
+  update() {
+    $("#n-status").innerHTML = statusBanner();
+    const term = S.termometro.slice().sort((a, b) => a.id.localeCompare(b.id));
+    const done = S.termometro.some(t => t.id === isoWeek(todayISO()));
+    $("#n-ts").textContent = done ? "Già compilato questa settimana. Puoi aggiornarlo." : "Quattro domande sugli ultimi sette giorni.";
+    $("#n-tb").textContent = done ? "Aggiorna" : "Compila";
+    $("#n-chart").innerHTML = term.length >= 2 ? chartSVG(term.slice(-16)) : `<p class="muted">Il grafico compare dalla seconda settimana. Compila il termometro una volta a settimana, possibilmente nello stesso giorno.</p>`;
+    let ins = "";
+    if (term.length >= 4) {
+      const first = avg(term.slice(0, 2).map(t => t.indice)), last = avg(term.slice(-2).map(t => t.indice));
+      ins = `Prime due settimane ${num1(first)}, ultime due ${num1(last)}.`;
+      const cnt = k => S.prove.filter(p => p.date && isoWeek(p.date) === k).length;
+      const hi = term.filter(t => cnt(t.id) >= 2).map(t => t.indice), lo = term.filter(t => cnt(t.id) < 2).map(t => t.indice);
+      if (hi.length >= 2 && lo.length >= 2) ins += ` Nelle settimane con almeno 2 prove l'indice medio è ${num1(avg(hi))}, nelle altre ${num1(avg(lo))}. È un'associazione, non una prova di causa.`;
+    }
+    $("#n-insight").textContent = ins; $("#n-insight").hidden = !ins;
+    $("#n-hist-sec").hidden = !term.length;
+    $("#n-hist").innerHTML = `<table class="hist"><thead><tr><th>Settimana</th><th>Indice</th>${ITEMS.map((_, i) => `<th>D${i + 1}</th>`).join("")}<th>Benessere</th></tr></thead><tbody>${term.slice().reverse().map(t => `<tr><td>${weekNum(t.id)}, ${fmtDate(t.date)}</td><td><b>${num1(t.indice)}</b></td>${ITEMS.map(([k]) => `<td>${t[k]}</td>`).join("")}<td>${t.guard ? ((t.guard.phq1 + t.guard.phq2 >= 3 || t.guard.gad1 + t.guard.gad2 >= 3) ? "da approfondire" : "nella norma") : ""}</td></tr>`).join("")}</tbody></table>`;
+  }
+};
+
+/* ===== METODO ===== */
+function cycleSVG() {
+  const steps = [["Un compito che", "ti mette alla prova"], ["Ansia, dubbio,", "paura di fallire"], ["Prepari troppo", "o rimandi"], ["Il risultato", "è buono"], ["Sollievo breve"], ["“È stata fortuna", "o troppa fatica”"]];
+  const hit = { 2: "Sfide", 5: "Prove" }, cx = 280, cy = 210, R = 150, w = 138, h = 54;
+  const pos = steps.map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [cx + R * 1.36 * Math.cos(a), cy + R * Math.sin(a)]; });
+  let arcs = "";
+  for (let i = 0; i < 6; i++) { const [x1, y1] = pos[i], [x2, y2] = pos[(i + 1) % 6], dx = x2 - x1, dy = y2 - y1;
+    const t = Math.min((w / 2 + 6) / Math.max(Math.abs(dx), 1e-6), (h / 2 + 6) / Math.max(Math.abs(dy), 1e-6));
+    arcs += `<line class="arc" x1="${(x1 + dx * t).toFixed(1)}" y1="${(y1 + dy * t).toFixed(1)}" x2="${(x2 - dx * t).toFixed(1)}" y2="${(y2 - dy * t).toFixed(1)}" marker-end="url(#ah)"/>`; }
+  return `<svg class="cycle" viewBox="0 0 560 420" role="img" aria-label="Il ciclo dell'impostore in sei passaggi, con i due punti in cui l'app lo interrompe">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>${arcs}
+    ${pos.map(([x, y], i) => `<g><rect class="node${hit[i] ? " hit" : ""}" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="10"/><text class="num" x="${x - w / 2 + 9}" y="${y - h / 2 + 15}">${i + 1}</text>
+      ${steps[i].map((s, j) => `<text x="${x}" y="${y + (steps[i].length === 1 ? 5 : -3 + j * 16)}" text-anchor="middle">${s}</text>`).join("")}
+      ${hit[i] ? `<text class="tag" x="${x + w / 2 - 9}" y="${y - h / 2 + 15}" text-anchor="end">${hit[i]}</text>` : ""}</g>`).join("")}
+    <text class="center" x="${cx}" y="${cy - 4}" text-anchor="middle">e al compito dopo</text><text class="center" x="${cx}" y="${cy + 14}" text-anchor="middle">si ricomincia</text></svg>`;
+}
+VIEWS.metodo = {
+  shell: () => `<div class="head"><h1>Come funziona</h1><p>La sindrome dell'impostore non è una diagnosi: non compare nei manuali psichiatrici. È un modo di vivere i propri successi, descritto nel 1978 dalle psicologhe Clance e Imes: il successo non viene interiorizzato e resta la paura di essere smascherati.</p></div>
+    <section><h2>Il ciclo che la tiene in vita</h2><div class="card">${cycleSVG()}</div><p class="muted small">I due riquadri evidenziati sono i punti in cui l'app interviene: il criterio di “abbastanza” nelle Sfide e il merito onesto nelle Prove.</p></section>
+    <section class="prose"><h2>Cosa dice la ricerca</h2><ul>
+      <li>È comune: a seconda del gruppo e dello strumento, la prevalenza va dal 9% all'82%. Colpisce uomini e donne e si accompagna spesso ad ansia, umore basso, burnout e perfezionismo.</li>
+      <li>Gli studi controllati sono pochi. I risultati migliori vengono dal coaching (effetto ampio su 103 dipendenti, significativo su 1.017 medici in formazione, nullo con lo stesso programma su 390 studenti di medicina) e da quattro settimane di autocompassione su 227 studenti, che hanno ridotto impostura e perfezionismo.</li>
+      <li>Il perfezionismo è il compagno più stretto: la paura di sbagliare è fortemente legata all'impostura (r = .61), l'ambizione di fare bene molto meno (r = .15). Il problema non è puntare in alto, è il terrore dell'errore.</li>
+      <li>Il meccanismo da colpire è l'attribuzione: i successi spiegati con la fortuna, gli errori con la propria incapacità. Per questo ogni prova chiede cosa hai fatto tu e quanto merito ti spetta.</li>
+      <li>Dare un nome a un'emozione ne abbassa l'intensità, e rende più facile ripensare la situazione.</li>
+      <li>Le frasi positive generiche possono peggiorare l'umore di chi ha l'autostima bassa. Per questo l'app chiede fatti, non complimenti.</li></ul></section>
+    <section class="prose"><h2>Il ritmo consigliato</h2><ul>
+      <li>Ogni giorno, due minuti: una prova, anche piccola.</li>
+      <li>Quando la voce si fa forte: un processo al pensiero.</li>
+      <li>Prima di un esame, una presentazione o un colloquio: una sfida, e dopo il racconto di com'è andata.</li>
+      <li>Dopo un errore o una critica: l'esercizio di gentilezza.</li>
+      <li>Una volta a settimana: il termometro.</li></ul>
+      <p class="muted">Niente serie di giorni da non interrompere: se salti una settimana, riprendi da dove sei.</p></section>
+    <section class="prose"><h2>Il tuo momento</h2><p class="muted" id="m-mom"></p>
+      <div class="field"><label for="m-mom-in">Quando aprirai il fascicolo</label><input type="text" id="m-mom-in" placeholder="Quando… allora…"></div>
+      <div class="btns"><button class="btn" type="button" id="m-mom-save">Salva il momento</button><a class="btn quiet" href="#benvenuto" id="m-intro">Rivedi l'introduzione</a></div></section>
+    <section class="soft prose"><h3>Quando serve qualcosa in più</h3><p>Se da settimane ti senti giù, senza energia, non dormi o non riesci più a lavorare, la sindrome dell'impostore potrebbe non essere il problema principale. Ogni 4 settimane il termometro include un controllo del benessere che ti avvisa quando conviene parlarne con un medico o uno psicologo. Se pensi di farti del male: Telefono Amico <span class="sel">02 2327 2327</span> (9-24, WhatsApp <span class="sel">324 011 7252</span>), emergenze <span class="sel">112</span>.</p></section>
+    <section class="prose"><h2>I tuoi dati</h2><p class="muted" id="m-privacy"></p><div class="btns" id="m-data"></div></section>
+    <section class="prose"><h2>Fonti principali</h2><ol class="refs">
+      <li>Clance P.R., Imes S.A. (1978). The imposter phenomenon in high achieving women. Psychotherapy: Theory, Research & Practice, 15(3), 241-247.</li>
+      <li>Bravata D.M. et al. (2020). Prevalence, predictors, and treatment of impostor syndrome: a systematic review. J Gen Intern Med, 35, 1252-1275.</li>
+      <li>Liu S., Wei M., Russell D.W. (2023). Effects of a brief self-compassion intervention for college students with impostor phenomenon. J Counseling Psychology, 70(6), 711-724.</li>
+      <li>Zanchetta M. et al. (2020). Overcoming the fear that haunts your success. Front Psychol, 11, 405.</li>
+      <li>Mann A. et al. (2023). Online group coaching and impostor syndrome in women physician trainees: a randomized clinical trial. JAMA Netw Open, 6(10), e2335541.</li>
+      <li>Hill A.P., Gotwals J.K. (2025). Perfectionism and the impostor phenomenon: a meta-analysis. J Research in Personality, 104639.</li>
+      <li>Para E. et al. (2024). Interventions addressing the impostor phenomenon: a scoping review. Front Psychol, 15, 1360540.</li>
+      <li>Ibrahim F., Göddertz A., Herzberg P.Y. (2022). An experimental study on attributional patterns in impostorism. Current Psychology.</li>
+      <li>Breines J.G., Chen S. (2012). Self-compassion increases self-improvement motivation. Pers Soc Psychol Bull, 38(9), 1133-1143.</li>
+      <li>Wood J.V., Perunovic W.Q.E., Lee J.W. (2009). Positive self-statements: power for some, peril for others. Psychological Science, 20(7), 860-866.</li>
+      <li>Lieberman M.D. et al. (2007). Putting feelings into words. Psychological Science, 18(5), 421-428.</li>
+      <li>Gollwitzer P.M., Sheeran P. (2006). Implementation intentions and goal achievement: a meta-analysis. Adv Exp Soc Psychol, 38, 69-119.</li>
+      <li>Cohen G.L., Sherman D.K. (2014). The psychology of change: self-affirmation and social psychological intervention. Annu Rev Psychol, 65, 333-371.</li>
+      <li>Kroenke K. et al. (2003, 2007). PHQ-2 e GAD-2. Med Care, 41, 1284-1292; Ann Intern Med, 146, 317-325.</li></ol></section>`,
+  bind() {
+    $("#m-mom-save").addEventListener("click", async () => {
+      const v = $("#m-mom-in").value.trim();
+      try { await backend.setProfile({ ...(S.profile || {}), momento: v }); toast(v ? "Momento salvato." : "Momento rimosso."); } catch (e) {}
+    });
+    $("#m-intro").addEventListener("click", e => { e.preventDefault(); FS.benvenuto = null; drafts.benvenuto = null; location.hash = "benvenuto"; });
+    $("#m-data").addEventListener("click", async e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.id === "m-export") {
+        const o = { esportatoIl: new Date().toISOString(), profilo: S.profile }; COLS.forEach(c => o[c] = S[c]);
+        try { const r = await downloadsApi.save({ filename: `fascicolo-delle-prove-${todayISO()}.json`, data: JSON.stringify(o, null, 2) }); if (r && r.status === "saved") toast("File salvato."); }
+        catch (err) { if (err && !["cancelled", "declined"].includes(err.code)) toast("Da qui non è possibile salvare il file. Prova da un browser sul computer."); }
+      }
+      if (b.id === "m-wipe") {
+        const tot = COLS.reduce((s, c) => s + S[c].length, 0);
+        dialog({ title: "Eliminare tutto il fascicolo?", body: `<p>Verranno eliminate tutte le ${tot} voci: prove, processi, sfide, esercizi e termometri. Non si possono recuperare.</p>`,
+          actions: [{ label: "Annulla" }, { label: `Elimina ${tot} voci`, cls: "danger", run: async () => { let n = 0; try { for (const c of COLS) for (const it of S[c].slice()) { await backend.remove(c, it.id); n++; } toast(`Eliminate ${n} voci.`); } catch (err) {} } }] });
+      }
+    });
+  },
+  update() {
+    const m = S.profile?.momento || "";
+    $("#m-mom").textContent = m ? `Adesso: “${m}”` : "Non hai ancora scelto un momento. Legare il fascicolo a un'abitudine che hai già aiuta a non dimenticarlo.";
+    const inp = $("#m-mom-in"); if (document.activeElement !== inp && !inp.dataset.t) { inp.value = m; inp.dataset.t = "1"; }
+    const tot = COLS.reduce((s, c) => s + S[c].length, 0);
+    $("#m-privacy").textContent = S.mode === "local" ? "In questa modalità le voci restano solo in questo browser." : "Le voci sono private: le vedi solo tu, anche se condividi il link della pagina. Nemmeno chi ha creato la pagina può leggerle. Le domande a Claude, se le usi, passano dal tuo account Claude.";
+    $("#m-data").innerHTML = `${downloadsApi ? `<button class="btn" type="button" id="m-export" ${tot ? "" : "disabled"}>Esporta le ${tot} voci</button>` : ""}<button class="btn quiet" type="button" id="m-wipe" ${tot && !S.readOnly ? "" : "disabled"}>Elimina tutto</button>`;
+  }
+};
+
+document.getElementById("skip").addEventListener("click", e => { e.preventDefault(); $("#main").focus(); });
+boot();
+})();
+</script>
